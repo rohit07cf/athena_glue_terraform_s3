@@ -1,0 +1,193 @@
+{
+  "schema_version": "1.0.0",
+  "dataset": {
+    "database": "cost_analytics",
+    "table": "asset_costs",
+    "prefix": "datasets/asset_costs",
+    "file_name": "asset_costs.parquet",
+    "classification": "parquet",
+    "compression": "snappy",
+    "grain": "One record per unique asset per reporting month."
+  },
+  "columns": [
+    {
+      "name": "record_id",
+      "type": "string",
+      "nullable": false,
+      "comment": "Deterministic unique identifier for one asset in one reporting month."
+    },
+    {
+      "name": "asset_id",
+      "type": "string",
+      "nullable": false,
+      "comment": "Stable unique identifier of the cloud asset across reporting months."
+    },
+    {
+      "name": "application_id",
+      "type": "string",
+      "nullable": false,
+      "comment": "Identifier of the owning application."
+    },
+    {
+      "name": "application_name",
+      "type": "string",
+      "nullable": false,
+      "comment": "Human readable name of the owning application."
+    },
+    {
+      "name": "cloud_provider",
+      "type": "string",
+      "nullable": false,
+      "comment": "Cloud provider hosting the asset (AWS or AZURE)."
+    },
+    {
+      "name": "account_id",
+      "type": "string",
+      "nullable": false,
+      "comment": "Cloud account or subscription identifier."
+    },
+    {
+      "name": "region",
+      "type": "string",
+      "nullable": false,
+      "comment": "Cloud region the asset is deployed in."
+    },
+    {
+      "name": "resource_type",
+      "type": "string",
+      "nullable": false,
+      "comment": "Normalised resource type (COMPUTE, STORAGE, DATABASE, NETWORK)."
+    },
+    {
+      "name": "resource_name",
+      "type": "string",
+      "nullable": false,
+      "comment": "Provider specific resource name."
+    },
+    {
+      "name": "environment",
+      "type": "string",
+      "nullable": false,
+      "comment": "Deployment environment (PROD, DEV, QA, STAGING)."
+    },
+    {
+      "name": "cost_center",
+      "type": "string",
+      "nullable": false,
+      "comment": "Finance cost centre the asset is charged to."
+    },
+    {
+      "name": "business_unit",
+      "type": "string",
+      "nullable": false,
+      "comment": "Business unit that owns the application."
+    },
+    {
+      "name": "owner",
+      "type": "string",
+      "nullable": false,
+      "comment": "Technical owner contact for the asset."
+    },
+    {
+      "name": "usage_quantity",
+      "type": "double",
+      "nullable": false,
+      "comment": "Metered usage quantity for the reporting month."
+    },
+    {
+      "name": "usage_unit",
+      "type": "string",
+      "nullable": false,
+      "comment": "Unit of measure for usage_quantity (Hrs, GB-Mo, GB, Requests)."
+    },
+    {
+      "name": "unit_price",
+      "type": "decimal(18,6)",
+      "nullable": false,
+      "comment": "Blended unit price applied to usage_quantity."
+    },
+    {
+      "name": "compute_cost",
+      "type": "decimal(18,2)",
+      "nullable": false,
+      "comment": "Compute component of the monthly cost."
+    },
+    {
+      "name": "storage_cost",
+      "type": "decimal(18,2)",
+      "nullable": false,
+      "comment": "Storage component of the monthly cost."
+    },
+    {
+      "name": "network_cost",
+      "type": "decimal(18,2)",
+      "nullable": false,
+      "comment": "Network component of the monthly cost."
+    },
+    {
+      "name": "other_cost",
+      "type": "decimal(18,2)",
+      "nullable": false,
+      "comment": "All remaining charges for the reporting month."
+    },
+    {
+      "name": "total_cost",
+      "type": "decimal(18,2)",
+      "nullable": false,
+      "comment": "compute_cost + storage_cost + network_cost + other_cost."
+    },
+    {
+      "name": "currency",
+      "type": "string",
+      "nullable": false,
+      "comment": "ISO 4217 currency code of all monetary columns."
+    },
+    {
+      "name": "cpu_utilization_pct",
+      "type": "double",
+      "nullable": true,
+      "comment": "Average CPU utilisation percentage (0-100), null where not applicable."
+    },
+    {
+      "name": "memory_utilization_pct",
+      "type": "double",
+      "nullable": true,
+      "comment": "Average memory utilisation percentage (0-100), null where not applicable."
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "nullable": false,
+      "comment": "Asset lifecycle status (ACTIVE, STOPPED, RETIRED)."
+    },
+    {
+      "name": "ingestion_timestamp",
+      "type": "timestamp",
+      "nullable": false,
+      "comment": "UTC timestamp at which the record was produced."
+    }
+  ],
+  "partition_keys": [
+    {
+      "name": "year",
+      "type": "string",
+      "nullable": false,
+      "comment": "Reporting year, four digits (Hive partition key).",
+      "projection": {
+        "type": "integer",
+        "digits": 4
+      }
+    },
+    {
+      "name": "month",
+      "type": "string",
+      "nullable": false,
+      "comment": "Reporting month, zero padded two digits (Hive partition key).",
+      "projection": {
+        "type": "integer",
+        "digits": 2,
+        "range": "1,12"
+      }
+    }
+  ]
+}

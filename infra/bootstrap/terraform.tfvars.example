@@ -1,0 +1,4 @@
+# Copy to terraform.tfvars and adjust. Must match infra/terraform.tfvars.
+aws_region   = "us-east-1"
+project_name = "asset-cost-analytics"
+environment  = "dev"

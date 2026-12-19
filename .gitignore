@@ -1,0 +1,84 @@
+# ---------------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Test and type-checking caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# ---------------------------------------------------------------------------
+# Terraform
+# ---------------------------------------------------------------------------
+# Provider plugins and module caches.
+.terraform/
+.terraform.tfstate.lock.info
+
+# State: local state holds resource identifiers and must not be committed.
+# Use a remote backend for anything beyond a single-operator proof of concept.
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+
+# Variable files name real buckets, accounts and image digests.
+# terraform.tfvars.example IS committed and is the documented template.
+terraform.tfvars
+*.auto.tfvars
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Saved plan files can contain variable values.
+*.tfplan
+tfplan
+
+# NOTE: .terraform.lock.hcl is deliberately NOT ignored. The dependency lock
+# file is committed so that every operator resolves the same provider version.
+
+# ---------------------------------------------------------------------------
+# Local output
+# ---------------------------------------------------------------------------
+out/
+*.parquet
+!tests/**/fixtures/*.parquet
+
+# ---------------------------------------------------------------------------
+# Credentials and local overrides
+# ---------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials
+.aws/
+
+# ---------------------------------------------------------------------------
+# Editors and operating systems
+# ---------------------------------------------------------------------------
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
