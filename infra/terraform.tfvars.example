@@ -1,0 +1,86 @@
+# Copy to terraform.tfvars and adjust for your account.
+#
+#   cp terraform.tfvars.example terraform.tfvars
+#
+# terraform.tfvars is gitignored: it names your buckets and your image digest.
+
+# ---------------------------------------------------------------------------
+# Required
+# ---------------------------------------------------------------------------
+
+# Must match the region used for infra/bootstrap.
+aws_region = "us-east-1"
+
+# Set by scripts/deploy.sh after it pushes the image. An immutable digest
+# reference is strongly preferred over a tag:
+#   <account>.dkr.ecr.<region>.amazonaws.com/asset-cost-analytics-dev-ingest@sha256:<digest>
+lambda_image_uri = "REPLACE_ME"
+
+# ---------------------------------------------------------------------------
+# Naming
+# ---------------------------------------------------------------------------
+project_name = "asset-cost-analytics"
+environment  = "dev"
+
+additional_tags = {
+  Owner      = "data-platform"
+  CostCenter = "CC-4100"
+}
+
+# ---------------------------------------------------------------------------
+# Partition projection
+#
+# The application refuses to ingest a reporting year outside this range,
+# because such a file would sit in S3 and never appear in Athena results.
+# ---------------------------------------------------------------------------
+projection_year_start = 2024
+projection_year_end   = 2030
+
+# ---------------------------------------------------------------------------
+# S3 lifecycle
+# ---------------------------------------------------------------------------
+# true lets `terraform destroy` empty the versioned data bucket. Set false once
+# the dataset matters.
+force_destroy_buckets = true
+
+data_bucket_noncurrent_version_expiration_days = 30
+results_bucket_expiration_days                 = 14
+
+# ---------------------------------------------------------------------------
+# Athena
+# ---------------------------------------------------------------------------
+athena_engine_version = "Athena engine version 3"
+
+# 1 GiB. A single month of 1,000 records is ~130 KB, so this only ever trips on
+# an accidental unpartitioned scan of a very large dataset.
+athena_bytes_scanned_cutoff_per_query = 1073741824
+
+register_named_queries = true
+
+# ---------------------------------------------------------------------------
+# Lambda
+# ---------------------------------------------------------------------------
+lambda_memory_size  = 1024
+lambda_timeout      = 300
+lambda_architecture = "x86_64"
+
+# 1 serialises invocations so two runs for the same month cannot race on the
+# same S3 key.
+lambda_reserved_concurrency = 1
+
+log_retention_days = 30
+log_level          = "INFO"
+
+default_record_count = 1000
+default_random_seed  = 42
+currency             = "USD"
+
+# ---------------------------------------------------------------------------
+# IAM
+# ---------------------------------------------------------------------------
+create_athena_query_role = true
+
+# Empty trusts the account root, which delegates the decision to your own IAM
+# policies. Narrow it to specific principals for anything beyond a PoC, e.g.
+# query_role_trusted_principal_arns = ["arn:aws:iam::123456789012:role/analyst"]
+query_role_trusted_principal_arns = []
